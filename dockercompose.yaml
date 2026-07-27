@@ -1,0 +1,22 @@
+services:
+  harmonie:
+    image: harmonie:latest
+    container_name: harmonie
+    restart: unless-stopped
+    volumes:
+      - ${MUSIC_DIR}:/music:ro
+      - ${DATA_DIR}:/data
+    ports:
+      - "${HARMONIE_PORT:-8842}:8842"
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-100}
+      HARMONIE_WORKERS: ${HARMONIE_WORKERS:-2}
+      HARMONIE_SCAN_INTERVAL_HOURS: ${HARMONIE_SCAN_INTERVAL_HOURS:-24}
+      HARMONIE_SCAN_ON_STARTUP: ${HARMONIE_SCAN_ON_STARTUP:-true}
+      HARMONIE_API_KEY: ${HARMONIE_API_KEY:-}
+      HARMONIE_LOG_LEVEL: ${HARMONIE_LOG_LEVEL:-INFO}
+    deploy:
+      resources:
+        limits:
+          cpus: "${CPU_LIMIT:-2.0}"
